@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jolan — Server rack</title>
+<meta name="claude:search" content="An interactive 3D server rack drawn like a technical illustration, with outlined parts, halftone shading and slightly wobbling lines. Scrolling slides each rack unit out and opens to show labeled parts inside; each unit is a portfolio project. Includes a git-style checkpoint rail for jumping between projects, a sleeping low-poly cat curled on top, a ten-colour ink switcher, flickering port and status lights, like an exploded-view blueprint.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<header>
+<div class="logo px">JOLAN<small>FIG.001 · THE RACK</small></div>
+<div class="ctl">
+<span class="px" id="inkname" style="font-size:9px;color:var(--mut)"></span>
+<div id="pal" role="group" aria-label="Ink colour"></div>
+</div>
+</header>
+
+<div id="stage"><canvas id="c" aria-label="3D server rack. Scroll to slide each unit out; drag sideways to turn it."></canvas><svg id="ov" aria-hidden="true"></svg><div id="tags"></div></div>
+<nav id="rail" aria-label="Project checkpoints"></nav>
+<div id="fig" class="px" aria-hidden="true">[ 19" HOMELAB RACK · 16U ]</div>
+
+<main>
+<section class="sec"><div class="card">
+<div class="k px">FIG.001 · SERVER RACK</div>
+<h1>Pull a unit.</h1>
+<p>This is my rack. Scroll and each unit slides out and opens so you can see what's inside. Every unit is one project.</p>
+<p class="note">Drag sideways to turn the rack. Click a unit to jump to it. Scroll ↓</p>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">UNIT 01 · HOME NETWORK</div>
+<h2>The network that runs my house</h2>
+<p>A managed switch, separate VLANs for trusted and smart-home devices, and a server that handles DNS, backups and media for everyone at home.</p>
+<div class="meta"><span>Switch · VLANs · DNS</span><a href="#">Read the write-up →</a></div>
+<p class="note">Sample text: swap in your own project details.</p>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">UNIT 02 · PYTHON APP</div>
+<h2>A Python app, from command line to database</h2>
+<p>A small tool with a clean interface on top, a Python core in the middle and a database underneath, built to solve one problem well.</p>
+<div class="meta"><span>Python · SQLite</span><a href="#">Source →</a></div>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">UNIT 03 · NEURAL NETWORK · IN PROGRESS</div>
+<h2>Teaching a network to learn</h2>
+<p>A neural network built from scratch to understand every layer: the weights, the activations and the backpropagation that trains them.</p>
+<div class="meta"><span>Python · NumPy</span><a href="#">Read the notes →</a></div>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">UNIT 04 · VIDEO STORAGE</div>
+<h2>Where my videos live</h2>
+<p>A storage server with eight hard drives that keeps raw footage and finished videos safe, and serves them to every screen in the house.</p>
+<div class="meta"><span>Storage · Media</span><a href="#">Watch the videos →</a></div>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">UNIT 05 · PI SHELF</div>
+<h2>Small boards, quick experiments</h2>
+<p>A shelf of Raspberry Pis for trying ideas before they earn a real slot in the rack: monitoring, home automation, little services.</p>
+<div class="meta"><span>Raspberry Pi · Linux</span><a href="#">See experiments →</a></div>
+</div></section>
+
+<section class="sec"><div class="card">
+<div class="k px">END OF RACK</div>
+<h2>Everything back in.</h2>
+<p>The dashed slots are empty on purpose: room for what I build next. Want to talk about servers, networks or software? Get in touch.</p>
+<div class="meta"><span>you@domain.com</span><a href="#">GitHub →</a></div>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
