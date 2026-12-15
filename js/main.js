@@ -106,7 +106,12 @@ let catBody;{const q=new Uint16Array(b64(CAT.v)),ix=new Uint16Array(b64(CAT.i)),
   const hp=P.slice(),hn=g.attributes.normal.array;for(let i=0;i<hp.length;i++)hp[i]+=hn[i]*.45;const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(hp,3));hg.setIndex(g.index);
   const hm=new THREE.MeshBasicMaterial({side:THREE.BackSide});hm.color=lineMat.color;g=g.toNonIndexed();g.computeVertexNormals();
   catBody=new THREE.Mesh(g,fill);catBody.scale.setScalar(CS);catBody.rotation.y=5.04;catBody.position.set(-.7,CT,.9);cat.add(catBody);
-  catBody.add(new THREE.Mesh(hg,hm),new THREE.LineSegments(new THREE.EdgesGeometry(g,24),lineMat))}
+  const ep=new THREE.EdgesGeometry(g,24).attributes.position.array,ek=[];
+  for(let i=0;i<ep.length;i+=6){const x=(ep[i]+ep[i+3])/2,y=(ep[i+1]+ep[i+4])/2,z=(ep[i+2]+ep[i+5])/2;if(!(x>10&&y>9&&y<28&&z>8&&z<31))for(let k=0;k<6;k++)ek.push(ep[i+k])}
+  const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(ek,3));
+  const rc=new THREE.Raycaster(),fm=new THREE.Mesh(g),fp=[],FACE=[[[11,21.2],[12.5,20.2],[14,19.9],[15.5,20.2],[17,21.2]],[[24,20.2],[25.5,19.2],[27,18.9],[28.5,19.2],[30,20.2]],[[20,15.4],[23.4,15.4],[21.7,13.6],[20,15.4]],[[21.7,13.6],[21.7,12.4]],[[19.2,11.9],[20.4,11.6],[21.7,12.4],[23,11.6],[24.2,11.9]]];
+  for(const l of FACE){const q=l.map(([z,y])=>{rc.set(new THREE.Vector3(40,y,z),new THREE.Vector3(-1,0,0));const h=rc.intersectObject(fm)[0];return h.point.add(h.face.normal.multiplyScalar(.25))});for(let i=1;i<q.length;i++)fp.push(q[i-1],q[i])}
+  catBody.add(new THREE.Mesh(hg,hm),new THREE.LineSegments(eg,lineMat),new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(fp),lineMat))}
 const hd=new THREE.Vector3(6.539,39.086,13.663).multiplyScalar(CS).applyAxisAngle(new THREE.Vector3(0,1,0),5.04).add(new THREE.Vector3(-.7,CT-.25,.9));
 const catL=new THREE.Vector3(0,.3,1.05).applyAxisAngle(new THREE.Vector3(0,1,0),5.04).add(new THREE.Vector3(-.7,CT,.9));
 const tags={};
