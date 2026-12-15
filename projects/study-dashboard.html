@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>studydough, a study dashboard — Jolan</title>
+<meta name="description" content="studydough: my Notion study dashboard, vibe coded into a web app, with tasks, courses, a focus timer and study rooms for friends. Built with Next.js and Firebase.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+
+<header><div class="wrap">
+<div>
+<a class="logo px" href="../index.html">JOLAN</a>
+<nav class="crumb px" aria-label="Breadcrumb" style="margin-top:8px"><a href="../index.html">THE RACK</a><span>/</span><span>U09</span><span>/</span><span style="color:var(--a)">STUDYDOUGH</span></nav>
+</div>
+<div id="pal" role="group" aria-label="Ink colour"></div>
+</div></header>
+<div class="wrap"><hr class="rule"></div>
+
+<main>
+<div class="wrap hero">
+<div>
+<div class="k px">UNIT 06 · STUDY DASHBOARD · <span class="live"><i></i>LIVE</span></div>
+<h1>My study dashboard, vibe coded into a web app</h1>
+<p class="lede">studydough started as my Notion study page. I vibe coded it into a web app in about a week, describing each feature to an AI coding assistant and testing every change myself. It puts tasks, courses, a focus timer and an exam planner on one screen, and friends can make their own account and study together.</p>
+<dl class="spec" style="margin:0">
+<div><dt>STATUS</dt><dd>Live since Dec 2026</dd></div>
+<div><dt>ROLE</dt><dd>Idea, design, testing</dd></div>
+<div><dt>BUILT</dt><dd>Vibe coded with Claude Code</dd></div>
+<div><dt>USERS</dt><dd>Me and my friends</dd></div>
+<div><dt>STACK</dt><dd>Next.js · Firebase · Vercel</dd></div>
+</dl>
+<div class="btns">
+<a class="btn solid px" href="https://github.com/JolanMartens/study-dashboard" target="_blank" rel="noopener">VIEW SOURCE →</a>
+<!-- TODO(promo site): replace this placeholder with the studydough promotion site link, e.g.
+<a class="btn px" href="https://YOUR-PROMO-SITE" target="_blank" rel="noopener">VISIT STUDYDOUGH ↗</a> -->
+<span class="btn soon px" aria-disabled="true" title="Promotion site coming soon">SITE · SOON</span>
+<a class="btn px" href="../index.html">← BACK TO RACK</a>
+</div>
+</div>
+
+<!-- FIGURE: exploded drawing of the app: dashboard on top, sync layer in the middle, Firebase underneath -->
+<figure>
+<div class="vl px" style="left:10px;top:14px;transform:rotate(180deg)">FIG.002</div>
+<div class="vl px" style="right:10px;top:14px">[ STUDYDOUGH · EXPLODED ]</div>
+<svg viewBox="0 0 640 520" role="img" aria-label="Exploded drawing of the app in three layers: the dashboard with tasks, course progress and a focus timer on top, a sync board with the save queue and local cache in the middle, and the Firebase base with Firestore, sign-in and status lights at the bottom">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="fa"/></marker></defs>
+<g class="s" stroke-dasharray="5 5" opacity=".6"><line x1="156" y1="146" x2="156" y2="386"/><line x1="474" y1="162" x2="474" y2="402"/></g>
+<g class="s flow" stroke-width="2.5"><line x1="156" y1="146" x2="156" y2="386"/><line x1="474" y1="162" x2="474" y2="402" style="animation-delay:-.8s"/></g>
+<!-- base: Firebase -->
+<g class="fl" style="animation-delay:-2s"><g transform="translate(300 300)">
+<path class="s f2" stroke-width="1.6" transform="translate(0 30) matrix(.58 .34 -.58 .34 0 0)" d="M0 0H300V250H0Z"/>
+<g class="s" stroke-width="1.6" transform="matrix(.58 .34 -.58 .34 0 0)"><path class="w" d="M0 0H300V250H0Z"/><rect class="f2" x="210" y="20" width="70" height="90"/><path d="M220 40H270M220 55H270M220 70H270M220 85H270" opacity=".6"/><rect x="30" y="30" width="150" height="70" opacity=".6"/><path d="M30 55H180M30 78H180M80 30V100M130 30V100" opacity=".4"/></g>
+<g class="s" stroke-width="1.4" transform="translate(-145 85)">
+<path class="w" d="M0 0L174 102V132L0 30Z"/>
+<g transform="matrix(.58 .34 0 1 0 0)">
+<rect x="10" y="7" width="24" height="11"/><rect x="40" y="7" width="24" height="11"/><rect x="70" y="7" width="24" height="11"/><rect x="100" y="7" width="24" height="11"/><rect x="130" y="7" width="24" height="11"/><rect x="160" y="7" width="24" height="11"/>
+<rect class="f2" x="204" y="6" width="40" height="14"/><circle cx="216" cy="13" r="3"/><path d="M219 13H236M232 13V17"/>
+<circle cx="276" cy="14" r="6"/>
+</g>
+<g transform="matrix(.58 .34 0 1 0 0)" stroke="none">
+<rect class="led" x="12" y="22" width="5" height="3" fill="#22C55E"/><rect class="led" style="animation-delay:-.3s" x="42" y="22" width="5" height="3" fill="#22C55E"/><rect x="72" y="22" width="5" height="3" fill="#22C55E"/><rect class="led" style="animation-delay:-.6s" x="102" y="22" width="5" height="3" fill="#F59E0B"/><rect class="led" style="animation-delay:-.15s" x="132" y="22" width="5" height="3" fill="#22C55E"/><rect x="162" y="22" width="5" height="3" fill="#22C55E"/><rect class="led" style="animation-delay:-.45s" x="222" y="22" width="5" height="3" fill="#14C8D8"/>
+</g>
+</g>
+</g></g>
+<!-- middle: sync board -->
+<g class="fl" style="animation-delay:-1s"><g transform="translate(300 180)">
+<path class="s f3" stroke-width="1.6" transform="translate(0 5) matrix(.58 .34 -.58 .34 0 0)" d="M0 0H300V250H0Z"/>
+<g class="s" stroke-width="1.6" transform="matrix(.58 .34 -.58 .34 0 0)"><path class="f2" d="M0 0H300V250H0Z"/>
+<rect class="w" x="110" y="90" width="70" height="70"/><rect class="fa" x="125" y="105" width="40" height="40"/>
+<rect class="w" x="30" y="180" width="40" height="40"/><rect class="w" x="36" y="186" width="28" height="8"/><rect class="w" x="36" y="198" width="28" height="8"/><rect class="w" x="36" y="210" width="28" height="4"/>
+<rect class="w" x="220" y="160" width="50" height="60"/><rect class="w" x="30" y="30" width="30" height="20"/>
+<path d="M180 125H220M145 160V190H70M60 40H110V90M10 230H290M180 110H250V160" opacity=".7"/></g>
+<g transform="matrix(.58 .34 -.58 .34 0 0)" stroke="none"><rect class="led" x="232" y="170" width="8" height="6" fill="#F59E0B"/><rect class="led" style="animation-delay:-.4s" x="250" y="170" width="8" height="6" fill="#22C55E"/><rect class="led" style="animation-delay:-.2s" x="40" y="36" width="8" height="6" fill="#22C55E"/></g>
+</g></g>
+<!-- top: dashboard -->
+<g class="fl"><g transform="translate(300 60)">
+<path class="s f3" stroke-width="1.6" transform="translate(0 4) matrix(.58 .34 -.58 .34 0 0)" d="M0 0H300V250H0Z"/>
+<g class="s" stroke-width="1.6" transform="matrix(.58 .34 -.58 .34 0 0)">
+<path class="w" d="M0 0H300V250H0Z"/><path class="f2" d="M0 0H300V24H0Z"/><circle cx="14" cy="12" r="4"/><circle cx="28" cy="12" r="4"/><circle cx="42" cy="12" r="4"/>
+<rect x="16" y="40" width="14" height="14" class="fa"/><path d="M40 47H170"/>
+<rect x="16" y="66" width="14" height="14" class="fa"/><path d="M40 73H140"/>
+<rect x="16" y="92" width="14" height="14"/><path d="M40 99H180"/>
+<rect x="16" y="118" width="14" height="14"/><path d="M40 125H120"/>
+<rect x="16" y="158" width="180" height="10"/><rect class="fa" x="16" y="158" width="130" height="10"/>
+<rect x="16" y="180" width="180" height="10"/><rect class="fa" x="16" y="180" width="70" height="10"/>
+<rect x="16" y="202" width="180" height="10"/><rect class="fa" x="16" y="202" width="160" height="10"/>
+<rect class="f2" x="212" y="36" width="76" height="202"/>
+<circle class="w" cx="250" cy="78" r="26"/><circle cx="250" cy="78" r="18" stroke-width="5" stroke-dasharray="70 200" class="flow"/>
+<rect class="w" x="222" y="118" width="56" height="44"/><path d="M230 152V140M240 152V130M250 152V136M260 152V126M270 152V144"/>
+<rect class="w" x="222" y="174" width="56" height="54"/><path d="M230 188H270M230 200H262M230 212H266" opacity=".7"/>
+</g>
+</g></g>
+<!-- labels -->
+<g class="s" stroke-width="1"><line x1="443" y1="142" x2="530" y2="142" marker-start="url(#ah)"/><line x1="405" y1="172" x2="530" y2="172" marker-start="url(#ah)"/><line x1="264" y1="95" x2="122" y2="95" marker-start="url(#ah)"/><line x1="316" y1="272" x2="530" y2="272" marker-start="url(#ah)"/><line x1="209" y1="266" x2="122" y2="266" marker-start="url(#ah)"/><line x1="408" y1="405" x2="530" y2="405" marker-start="url(#ah)"/><line x1="176" y1="423" x2="96" y2="446" marker-start="url(#ah)"/><line x1="283" y1="474" x2="283" y2="496" marker-start="url(#ah)"/></g>
+<text x="536" y="146">DASHBOARD</text><text x="536" y="176">FOCUS TIMER</text><text x="116" y="99" text-anchor="end">TASKS</text><text x="536" y="276">SAVE QUEUE</text><text x="116" y="270" text-anchor="end">LOCAL COPY</text><text x="536" y="409">FIRESTORE</text><text x="90" y="458" text-anchor="end">SYNC LEDS</text><text x="283" y="512" text-anchor="middle">SIGN-IN</text>
+</svg>
+</figure>
+</div>
+
+<div class="wrap"><hr class="rule"></div>
+
+<section><div class="wrap">
+<div class="sh"><h2>How it works</h2><hr><span class="px">FIG.003</span></div>
+<div class="two">
+<div class="prose">
+<p>Everything happens in the browser first. The screen updates the moment you click, and a small save queue bundles your edits and sends them to Firestore a second or two later, so ten quick changes become one write.</p>
+<p>Each browser also keeps its own copy of your data, so opening the app only downloads what changed since last time. That keeps it fast, and keeps a group of friends well inside Firebase's free plan.</p>
+<p>Sign-in runs through Firebase Authentication, and the database rules only let you read and write your own data. Friends only see a small progress summary, never your tasks or notes.</p>
+</div>
+<figure style="padding:20px 24px">
+<svg viewBox="0 0 400 300" role="img" aria-label="Data flow: you use the dashboard, the save queue bundles your edits and sends them to a local copy in the browser, to Firestore, and a small summary to friends">
+<path class="s" stroke-width="1.4" d="M200 44V74M200 106V140M160 166L70 220M200 166V220M240 166L330 220"/>
+<path class="s flow" stroke-width="3" d="M200 44V74M200 106V140M160 166L70 220M200 166V220M240 166L330 220"/>
+<ellipse class="s w" stroke-width="1.6" stroke-dasharray="4 3" cx="200" cy="28" rx="60" ry="16"/>
+<rect class="s w" stroke-width="1.6" x="140" y="74" width="120" height="32"/>
+<rect class="s f2" stroke-width="1.6" x="120" y="140" width="160" height="26"/>
+<rect class="s w" stroke-width="1.6" x="16" y="220" width="108" height="52"/><rect class="s w" stroke-width="1.6" x="146" y="220" width="108" height="52"/><rect class="s w" stroke-width="1.6" x="276" y="220" width="108" height="52"/>
+<text x="200" y="32" text-anchor="middle">YOU</text><text x="200" y="94" text-anchor="middle">DASHBOARD</text><text x="200" y="157" text-anchor="middle">SAVE QUEUE</text>
+<text x="70" y="243" text-anchor="middle">LOCAL COPY</text><text x="70" y="260" text-anchor="middle" style="font-size:9px;opacity:.7">INDEXEDDB</text>
+<text x="200" y="243" text-anchor="middle">FIRESTORE</text><text x="200" y="260" text-anchor="middle" style="font-size:9px;opacity:.7">YOUR DATA ONLY</text>
+<text x="330" y="243" text-anchor="middle">FRIENDS</text><text x="330" y="260" text-anchor="middle" style="font-size:9px;opacity:.7">SUMMARY</text>
+</svg>
+</figure>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+<div>
+<div class="sh"><h2>Build log</h2><hr><span class="px">GIT LOG</span></div>
+<ol class="log">
+<li class="done"><div class="m"><span class="tag">v0.1</span><span>7 Dec 2026</span></div><h3>From Notion page to web app</h3><p>The first prompts: tasks, courses and widgets, with sign-in for friends.</p></li>
+<li class="done"><div class="m"><span class="tag">v0.2</span><span>8 Dec 2026</span></div><h3>Exams, timetable and a name</h3><p>An exam planner, calendar links and the studydough brand.</p></li>
+<li class="done"><div class="m"><span class="tag">v0.3</span><span>10 Dec 2026</span></div><h3>Phones and the free plan</h3><p>Testing on my phone showed what broke, so it got a phone layout. Bundled saves keep it free.</p></li>
+<li class="now"><div class="m"><span class="tag">v0.4</span><span>Now</span></div><h3>Studying together</h3><p>Study rooms with one shared timer, and faster loading.</p></li>
+<li><div class="m"><span class="tag">NEXT</span><span>Planned</span></div><h3>Promotion site</h3><p>A page that shows what studydough is and how to join.</p></li>
+</ol>
+</div>
+<div>
+<div class="sh"><h2>Built with</h2><hr><span class="px">STACK</span></div>
+<ul class="chips">
+<li><b>WEB</b>Next.js</li><li><b>UI</b>React</li><li><b>LANG</b>TypeScript</li><li><b>CSS</b>Tailwind</li><li><b>AUTH</b>Firebase Auth</li><li><b>DB</b>Cloud Firestore</li><li><b>HOST</b>Vercel</li><li><b>AI</b>Claude Code</li>
+</ul>
+<div class="sh" style="margin-top:56px"><h2>Lessons</h2><hr><span class="px">NOTES</span></div>
+<div class="lessons" style="grid-template-columns:minmax(0,1fr)">
+<div><h3>Pick a free plan that doesn't sleep</h3><p>I started on Supabase, but free projects pause when nobody uses them. Firebase keeps running through the summer.</p></div>
+<div><h3>Vibe coding is fast, checking is the job</h3><p>The AI wrote the code in days, but I still had to test every change, spot what broke on a phone and drop ideas that couldn't work, like a Spotify widget that needed every user added by hand.</p></div>
+<div><h3>Other people's data is serious</h3><p>Once friends signed up, it needed a privacy policy, a data export and a delete-my-account button.</p></div>
+</div>
+</div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<section><div class="wrap next">
+<a href="../index.html"><span class="px">← BACK</span><strong>The rack</strong></a>
+<a href="https://github.com/JolanMartens/study-dashboard" target="_blank" rel="noopener"><span class="px">SOURCE →</span><strong>study-dashboard on GitHub</strong></a>
+</div></section>
+</main>
+
+<footer class="px"><div class="wrap">
+<div>[ JOLAN ]</div>
+<div>A FIELD MANUAL OF THINGS I BUILD.</div>
+<div>[ 2026 ]</div>
+</div></footer>
+<div class="strip"></div>
+
+<script src="../js/project.js"></script>
+</body>
+</html>

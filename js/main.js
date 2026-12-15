@@ -12,7 +12,7 @@ const DEFS=[
 {k:'empty',u:1},
 {k:'pi',u:2,id:5,tag:'PI SHELF',parts:[['PI BOARDS X8',-.5,.45,1],['USB POWER HUB',0,.2,-1.2],['SHELF',1.6,.05,1.9]]},
 {k:'server',u:2,id:2,tag:'PYTHON APP',parts:[['SSD BAYS',-1.1,.62,F],['CPU',-.9,.52,-.1],['RAM',.62,.4,-.1],['POWER SUPPLY',1.55,.75,-1.35]]},
-{k:'empty',u:2},
+{k:'web',u:2,id:6,tag:'STUDYDOUGH',parts:[['DASHBOARD',-1.05,.42,F],['FOCUS TIMER',1.3,.45,F],['SAVE QUEUE',-.6,.3,-.2],['LOCAL COPY',.7,.25,.3],['FIRESTORE LINK',1.55,.75,-1.35]]},
 {k:'gpu',u:3,id:3,tag:'NEURAL NETWORK',parts:[['FANS',-.3,.66,F],['GPU X4',-.7,.95,-.1],['CPU',1.3,.65,.4],['POWER SUPPLY',1.5,1.05,-1.6]]},
 {k:'nas',u:2,id:4,tag:'VIDEO STORAGE',parts:[['HARD DRIVES X8',-1,.62,F],['RAID CARD',.2,.45,-.6],['POWER SUPPLY',1.55,.75,-1.5]]},
 {k:'empty',u:1},
@@ -41,7 +41,7 @@ function seg(g,pts){const e=new THREE.LineSegments(new THREE.BufferGeometry().se
 function circle(g,r,x,y,z){const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CircleGeometry(r,28)),lineMat);e.position.set(x,y,z);e.userData.b=e.position.clone();g.add(e);lines.push(e);return e}
 const dashMat=new THREE.LineDashedMaterial({dashSize:.14,gapSize:.1});
 function empty(g,h){const zc=FZ-D/2;const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,h,D)),dashMat);e.position.set(0,h/2,zc);e.computeLineDistances();g.add(e);const f=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.4,h-.04)),dashMat);f.position.set(0,h/2,F);f.computeLineDistances();g.add(f)}
-const LEDC={net:'#22C55E',disk:'#F59E0B',pwr:'#14C8D8'};
+const LEDC={net:'#22C55E',disk:'#F59E0B',pwr:'#14C8D8',ok:'#22C55E'};
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const h=x.createLinearGradient(0,0,64,0);h.addColorStop(0,'rgba(255,255,255,0)');h.addColorStop(.5,'rgba(255,255,255,.5)');h.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=h;x.fillRect(0,31,64,2);const v=x.createLinearGradient(0,0,0,64);v.addColorStop(0,'rgba(255,255,255,0)');v.addColorStop(.5,'rgba(255,255,255,.5)');v.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=v;x.fillRect(31,0,2,64);return new THREE.CanvasTexture(c)})();
 const LM={},GM={};for(const k in LEDC){LM[k]=new THREE.MeshBasicMaterial({color:LEDC[k]});GM[k]=new THREE.SpriteMaterial({map:glowTex,color:LEDC[k],transparent:true,depthWrite:false,opacity:.75})}
 function led(g,x,y,z,k='pwr'){const m=box(g,.05,.05,.03,x,y,z,{mat:LM[k]});const sp=new THREE.Sprite(GM[k]);sp.position.set(x,y,z+.05);sp.scale.setScalar(.14);g.add(sp);leds.push({m,s:sp,k,n:0,b:0})}
@@ -75,6 +75,12 @@ const B={
   box(g,.6,.6,.6,1.3,.35,.4);box(g,.9,1,1.2,1.5,.55,-1.6)},
  media(g){for(let i=0;i<4;i++)box(g,.5,.1,.04,-1.65+i*.55,.2,F);box(g,.8,.2,.04,1.3,.2,F,{mat:shade});led(g,1.9,.2,F);
   box(g,3.6,.03,3,0,.05,0);box(g,1,.25,1.4,-.9,.17,.6);box(g,1,.25,1.4,-.9,.17,-1);box(g,.5,.1,.5,.6,.1,-.4)},
+ web(g){box(g,1.9,.62,.04,-1.05,.42,F,{mat:shade});for(let i=0;i<3;i++){box(g,1.6,.06,.01,-1.05,.6-i*.17,F+.03,{noFill:true});box(g,[1.2,.6,1.45][i],.06,.01,-1.85+[1.2,.6,1.45][i]/2,.6-i*.17,F+.035)}
+  for(let i=0;i<4;i++){const y=.7-i*.17;box(g,.09,.09,.03,.2,y,F);if(i<2)led(g,.2,y,F+.03,'ok');seg(g,[[.32,y,F+.01],[.32+[.5,.35,.45,.3][i],y,F+.01]])}
+  circle(g,.24,1.3,.45,F+.02);circle(g,.16,1.3,.45,F+.02);led(g,1.3,.69,F+.02,'disk');
+  circle(g,.08,1.95,.6,F+.02);led(g,1.95,.3,F);
+  box(g,3.6,.03,2.2,0,.05,-.4);box(g,2,.5,.5,-1.05,.3,1.9);box(g,.6,.3,.6,-.6,.2,-.2);box(g,1,.2,1.1,.7,.15,.3);
+  for(let i=0;i<3;i++)led(g,.35+i*.2,.27,.86,i?'net':'disk');box(g,.9,.7,1.6,1.55,.4,-1.35)},
  blank(g,h){circle(g,.05,-2.18,h/2,F);circle(g,.05,2.18,h/2,F);for(let i=0;i<10;i++)box(g,.18,.04,.02,-1+i*.22,h/2,F,{noFill:true})},
  ups(g){box(g,.9,.4,.04,1.2,.45,F,{mat:shade});for(let i=0;i<14;i++)box(g,.04,.5,.02,-2+i*.14,.42,F,{noFill:true});circle(g,.1,1.95,.45,F+.02);led(g,1.95,.7,F)}
 };
@@ -112,7 +118,7 @@ units.forEach(u=>{if(!u.d.id)return;const b=document.createElement('button');b.c
 
 const secs=[...document.querySelectorAll('.sec')];
 function go(i){secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})}
-const CP=[['main','THE RACK'],['v0.1','NETWORK'],['v0.2','PYTHON APP'],['v0.3','NEURAL NET'],['v0.4','VIDEO'],['v0.5','PI SHELF'],['HEAD','NEXT SLOT']];
+const CP=[['main','THE RACK'],['v0.1','NETWORK'],['v0.2','PYTHON APP'],['v0.3','NEURAL NET'],['v0.4','VIDEO'],['v0.5','PI SHELF'],['v0.6','STUDYDOUGH'],['HEAD','NEXT SLOT']];
 $('#rail').innerHTML=CP.map((c,i)=>'<button data-i="'+i+'" aria-label="Checkpoint '+c[0]+': '+c[1].toLowerCase()+'"><i></i><b>'+c[1]+'</b></button>').join('');
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 function rail(){[...$('#rail').children].forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('done',i<active)})}
